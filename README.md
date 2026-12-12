@@ -58,6 +58,26 @@ Mu `index.html`, mu `<script>` yo mu mpera, hari arrays: `movies`, `seriesShows`
 | `tag` | `New`, `4K`, `Kids`, canke `""` |
 | `g1`, `g2` | Amarangi abiri y'ifoto y'agateganyo |
 
+## Ijambo ry'ibanga ry'igice c'umuyobozi
+
+Igice ca "Video zawe" kifise ikibanza c'ijambo ry'ibanga. Ijambo ry'ibanze:
+
+```
+telecentre2026
+```
+
+Guhindura: mu `index.html`, umurongo **912**:
+
+```js
+const ADMIN_PASSWORD = "telecentre2026";
+```
+
+Ikimenyetso: iyo winjiye, iba ibitswe muri `sessionStorage` — irafungwa iyo ufunze urupapuro.
+
+> **Ntibirinze nya burinzi.** Iri jambo riraboneka muri code y'urupapuro (umuntu wese ayifunguye arabona).
+> Ririnda gusa ko abasura b'abandi babona igice c'ubuyobozi. Uburinzi nyakuri busaba server
+> (nka Supabase Auth, Netlify Identity, canke Cloudflare Access).
+
 ## Video zawe (upload)
 
 Igice `#uploads` gifasha gushiramwo video bwite (drag & drop canke gukanda).
