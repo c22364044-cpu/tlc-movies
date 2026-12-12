@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TLC Movies — Filime &amp; Cartoons</title>
+<meta name="description" content="TLC Movies — urubuga rwa filime, series na cartoons mu Kirundi.">
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --panel:#131317;
+    --panel-2:#17171c;
+    --red:#e0242f;
+    --red-2:#ff3b46;
+    --gold:#f5c518;
+    --text:#f3f4f6;
+    --muted:#9aa0ab;
+    --line:rgba(255,255,255,.09);
+    --max:1240px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  [hidden]{display:none !important}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+
+  /* ================= Header ================= */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(10,10,12,.92);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:24px;height:68px}
+  .logo{display:flex;align-items:baseline;gap:5px;font-size:1.2rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .logo b{color:var(--red);font-weight:800}
+  nav.links{display:flex;gap:22px;font-size:.89rem;color:#c3c7d0}
+  nav.links a{padding:23px 0;border-bottom:2px solid transparent;transition:color .18s,border-color .18s}
+  nav.links a:hover{color:#fff}
+  nav.links a.active{color:#fff;border-bottom-color:var(--red);font-weight:600}
+  .search{
+    margin-left:auto;display:flex;align-items:center;gap:9px;
+    background:var(--panel-2);border:1px solid var(--line);border-radius:999px;
+    padding:9px 15px;color:var(--muted);min-width:220px;flex:0 1 300px;
+  }
+  .search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--text);font-size:.86rem;font-family:inherit}
+  .search input::placeholder{color:#6b7280}
+  .btn-vip{
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    background:linear-gradient(180deg,#ffd94a,var(--gold));color:#191300;
+    font-weight:800;font-size:.85rem;padding:9px 17px;border-radius:999px;
+    box-shadow:0 6px 18px -8px rgba(245,197,24,.7);transition:filter .18s;
+  }
+  .btn-vip:hover{filter:brightness(1.06)}
+  .burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:9px;width:38px;height:36px;font-size:1rem;cursor:pointer}
+
+  /* ================= Hero ================= */
+  .hero{position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#0c0c10;
+        min-height:clamp(500px,72vh,650px)}
+  .hero-slide{
+    position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none;
+    background-image:var(--img,none),var(--grad);
+    background-size:cover,cover;background-position:76% center,center;
+  }
+  .hero-slide.on{opacity:1}
+  .hero-slide.s1{--grad:radial-gradient(125% 130% at 78% 12%,#3a1119 0%,#160f18 44%,#08080c 100%)}
+  .hero-slide.s2{--grad:radial-gradient(125% 130% at 20% 8%,#12303f 0%,#0d1218 46%,#07080b 100%);background-position:68% center,center}
+  .hero-slide.s3{--grad:radial-gradient(125% 130% at 82% 18%,#2c1c46 0%,#12101c 46%,#07070c 100%)}
+  .hero-shade{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(90deg,rgba(8,8,11,.95) 0%,rgba(8,8,11,.74) 44%,rgba(8,8,11,.18) 100%),
+      linear-gradient(to top,#0a0a0c 1%,rgba(10,10,12,0) 52%);
+  }
+  .hero-inner{position:relative;z-index:2;width:100%;padding:0 0 78px}
+  .hero-content{max-width:620px}
+  .badge-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:.76rem;color:#c3c7d0;flex-wrap:wrap}
+  .chip-series{
+    background:var(--red);color:#fff;font-weight:800;letter-spacing:.08em;
+    padding:3px 9px;border-radius:4px;font-size:.7rem;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem,5.6vw,3.9rem);line-height:1.04;letter-spacing:-.025em;
+    margin:0 0 15px;font-weight:800;
+  }
+  .hero .desc{color:#c3c7d0;font-size:.97rem;max-width:54ch;margin:0 0 26px}
+  .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .btn-play{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--red);color:#fff;font-weight:700;font-size:.92rem;
+    padding:12px 22px;border-radius:8px;transition:background .18s,transform .15s;
+  }
+  .btn-play:hover{background:var(--red-2)}
+  .btn-info{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.15);color:#fff;
+    font-weight:600;font-size:.9rem;padding:11px 20px;border-radius:8px;transition:background .18s;
+  }
+  .btn-info:hover{background:rgba(255,255,255,.18)}
+  .score{display:flex;align-items:center;gap:7px;font-size:.8rem;color:#c3c7d0}
+  .score i{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
+  .hero-ctrl{
+    position:absolute;z-index:3;left:0;right:0;bottom:26px;
+    display:flex;justify-content:center;gap:8px;align-items:center;
+  }
+  .dot{
+    width:7px;height:7px;padding:0;border:0;border-radius:999px;cursor:pointer;
+    background:rgba(255,255,255,.32);transition:width .25s,background .25s;
+  }
+  .dot.on{width:22px;background:#fff}
+  .arrows{position:absolute;z-index:3;right:24px;bottom:20px;display:flex;gap:9px}
+  .arrow{
+    width:36px;height:36px;border-radius:50%;cursor:pointer;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);color:#fff;
+    display:grid;place-items:center;transition:background .18s;
+  }
+  .arrow:hover{background:rgba(255,255,255,.2)}
+
+  /* ================= WhatsApp strip ================= */
+  .wa{
+    display:flex;align-items:center;gap:14px;margin:26px 0 4px;
+    background:#0d1512;border:1px solid rgba(37,211,102,.22);
+    border-radius:12px;padding:15px 20px;
+  }
+  .wa svg{flex:0 0 auto;color:#25d366}
+  .wa p{margin:0;flex:1;font-size:.88rem;color:#cfd5d2}
+  .wa a{
+    border:1px solid rgba(37,211,102,.5);color:#25d366;font-size:.82rem;font-weight:600;
+    padding:8px 16px;border-radius:999px;white-space:nowrap;transition:background .18s;
+  }
+  .wa a:hover{background:rgba(37,211,102,.12)}
+
+  /* ================= Rows / cards ================= */
+  section.row{padding:30px 0}
+  .row-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+  .row-head h2{font-size:1.22rem;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+  .row-head h2::before{content:"";width:3px;height:18px;border-radius:2px;background:var(--red);display:inline-block}
+  .row-head .more{color:var(--muted);font-size:.82rem}
+  .row-head .more:hover{color:#fff}
+
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(166px,1fr))}
+  .card{position:relative}
+  .poster{
+    position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;
+    background-image:linear-gradient(160deg,var(--g1),var(--g2));
+    border:1px solid rgba(255,255,255,.07);
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+  }
+  .poster::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.18),transparent 62%),
+               linear-gradient(to top,rgba(0,0,0,.7) 3%,rgba(0,0,0,.04) 48%);
+  }
+  .poster .initial{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);
+    font-size:2.9rem;font-weight:900;color:rgba(255,255,255,.16);letter-spacing:-.04em;
+  }
+  .poster .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .2s;background:rgba(4,5,8,.4)}
+  .poster .play svg{width:44px;height:44px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+  .card:hover .poster{transform:translateY(-5px);box-shadow:0 20px 40px -22px rgba(0,0,0,.95);border-color:rgba(224,36,47,.5)}
+  .card:hover .play{opacity:1}
+  .badge{
+    position:absolute;top:9px;left:9px;z-index:2;font-size:.66rem;letter-spacing:.05em;
+    background:rgba(6,7,10,.72);border:1px solid rgba(255,255,255,.15);
+    color:#e6e9ef;padding:2px 7px;border-radius:5px;backdrop-filter:blur(6px);
+  }
+  .badge.new{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+  .score-badge{
+    position:absolute;top:9px;right:9px;z-index:2;font-size:.68rem;font-weight:800;
+    background:rgba(6,7,10,.75);border:1px solid rgba(255,255,255,.15);color:var(--gold);
+    padding:2px 6px;border-radius:5px;
+  }
+  .rank{
+    position:absolute;left:9px;bottom:9px;z-index:2;
+    font-size:.72rem;font-weight:900;letter-spacing:.02em;color:#0a0a0c;
+    background:linear-gradient(180deg,#ffd94a,var(--gold));
+    border-radius:6px;padding:2px 7px;
+  }
+  .card h3{margin:11px 0 2px;font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .meta{font-size:.75rem;color:var(--muted)}
+  .empty{color:var(--muted);font-size:.9rem;padding:22px 0;display:none}
+
+  /* ================= Explainer ================= */
+  .explain{display:grid;gap:13px;max-width:78ch;color:var(--muted);font-size:.94rem;margin-bottom:28px}
+  .explain p{margin:0}
+  .explain strong{color:var(--text);font-weight:600}
+  .steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 20px;transition:border-color .2s,transform .2s}
+  .step:hover{border-color:rgba(224,36,47,.45);transform:translateY(-3px)}
+  .step .num{
+    width:30px;height:30px;border-radius:8px;display:grid;place-items:center;margin-bottom:12px;
+    font-size:.75rem;font-weight:800;color:var(--red-2);background:rgba(224,36,47,.12);border:1px solid rgba(224,36,47,.32);
+  }
+  .step h3{margin:0 0 6px;font-size:.95rem}
+  .step p{margin:0;color:var(--muted);font-size:.85rem}
+
+  .faq{display:grid;gap:9px;max-width:840px}
+  .faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 17px;transition:border-color .2s}
+  .faq details[open]{border-color:rgba(224,36,47,.35)}
+  .faq summary{cursor:pointer;list-style:none;position:relative;padding:15px 30px 15px 0;font-size:.92rem;font-weight:600}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:2px;top:12px;color:var(--red-2);font-size:1.15rem;line-height:1}
+  .faq details[open] summary::after{content:"\2013"}
+  .faq p{margin:0 0 16px;color:var(--muted);font-size:.87rem;max-width:72ch}
+
+  /* ================= Upload ================= */
+  .drop{
+    border:1.5px dashed rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.02);
+    padding:38px 22px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;
+  }
+  .drop:hover,.drop:focus-visible{border-color:rgba(224,36,47,.6);background:rgba(224,36,47,.06);outline:none}
+  .drop.over{border-color:var(--red);border-style:solid;background:rgba(224,36,47,.1)}
+  .drop svg{width:32px;height:32px;color:var(--red-2);margin:0 auto 11px}
+  .drop h3{margin:0 0 5px;font-size:.97rem}
+  .drop p{margin:0;color:var(--muted);font-size:.83rem}
+  .upnote{margin:13px 0 0;color:var(--muted);font-size:.8rem;max-width:74ch}
+  .upnote b{color:var(--text);font-weight:600}
+  .upnote.warn{color:#f0a35e}
+  #upGrid{margin-top:22px}
+  .upcard .del{
+    position:absolute;bottom:9px;right:9px;z-index:3;width:26px;height:26px;border-radius:7px;
+    background:rgba(6,7,10,.78);border:1px solid rgba(255,255,255,.18);color:#cfd5e2;
+    font-size:.75rem;line-height:1;display:grid;place-items:center;cursor:pointer;
+    opacity:0;transition:opacity .18s,background .18s,color .18s,border-color .18s;
+  }
+  .upcard:hover .del{opacity:1}
+  .upcard .del:hover{background:#c0392b;color:#fff;border-color:#c0392b}
+  @media (hover:none){.upcard .del{opacity:1}}
+
+  /* ================= Player modal ================= */
+  .modal{
+    position:fixed;inset:0;z-index:100;display:none;place-items:center;
+    background:rgba(4,5,8,.88);backdrop-filter:blur(8px);padding:20px;
+  }
+  .modal.open{display:grid}
+  .modal-box{
+    position:relative;width:min(980px,100%);background:var(--panel);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:0 40px 90px -34px rgba(0,0,0,.95);
+  }
+  .modal-box video{display:block;width:100%;max-height:72vh;background:#000}
+  .modal-info{padding:15px 20px 19px}
+  .modal-info h3{margin:0 0 3px;font-size:1rem;word-break:break-word}
+  .modal-info p{margin:0;color:var(--muted);font-size:.83rem}
+  .modal-close{
+    position:absolute;top:10px;right:10px;z-index:2;width:33px;height:33px;border-radius:50%;
+    background:rgba(6,7,10,.74);border:1px solid rgba(255,255,255,.2);color:#fff;
+    font-size:1rem;line-height:1;cursor:pointer;
+  }
+  .modal-close:hover{background:rgba(6,7,10,.96)}
+
+  /* ================= Footer ================= */
+  footer{border-top:1px solid var(--line);background:#08080a;padding:40px 0 26px;margin-top:30px}
+  .foot{display:grid;gap:28px;grid-template-columns:1.6fr 1fr 1fr 1fr}
+  .foot h4{margin:0 0 11px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.85rem;color:var(--muted)}
+  .foot ul a:hover{color:#fff}
+  .foot .about p{color:var(--muted);font-size:.85rem;margin:11px 0 0;max-width:34ch}
+  .copy{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.78rem;color:#6b7280}
+
+  @media (max-width:900px){
+    .foot{grid-template-columns:1fr 1fr}
+    .hero-content{max-width:100%}
+    .wa{flex-wrap:wrap}
+  }
+  @media (max-width:760px){
+    nav.links{
+      display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;
+      padding:6px 22px 14px;background:rgba(10,10,12,.98);border-bottom:1px solid var(--line);
+    }
+    nav.links.open{display:flex}
+    nav.links a{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+    nav.links a.active{border-bottom-color:rgba(255,255,255,.05)}
+    .search{display:none}
+    .burger{display:block;margin-left:auto}
+    .hero{min-height:76vh}
+    .arrows{display:none}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:13px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#ahabanza" class="logo"><b>TLC</b> <span>Movies</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="links" id="navlinks">
+      <a href="#ahabanza" class="active">Ahabanza</a>
+      <a href="#filime">Filime</a>
+      <a href="#series">Series</a>
+      <a href="#ibisobanuro">Abasobanuzi</a>
+      <a href="#ibindi">Ibindi</a>
+    </nav>
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input type="search" id="search" placeholder="Shakisha filime, series…" aria-label="Shakisha">
+    </label>
+    <a href="#ibindi" class="btn-vip">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4 3 5-7 5 7 4-3-2 11H5L3 8z"/></svg>
+      Gura VIP
+    </a>
+  </div>
+</header>
+
+<div id="ahabanza"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <!-- SLIDE 1: ifoto yawe (assets/hero.jpg).
+       Guhindura ifoto: shira ifoto nshasha muri assets/ hanyuma uhindure URL ng'aha. -->
+  <div class="hero-slide s1 on" data-slide="0" style="--img:url('assets/hero.jpg')"></div>
+  <div class="hero-slide s2" data-slide="1" style="--img:url('assets/hero-portrait.jpg')"></div>
+  <div class="hero-slide s3" data-slide="2"></div>
+  <div class="hero-shade"></div>
+
+  <div class="hero-inner wrap">
+    <div class="hero-content">
+      <div class="badge-row" id="heroBadges">
+        <span class="chip-series" id="heroKind">SERIES</span>
+        <span id="heroGenre">Action</span>
+        <span>·</span>
+        <span id="heroYear">2025</span>
+      </div>
+      <h1 id="heroTitle">Moving</h1>
+      <p class="desc" id="heroDesc">Ubuzima bw’abanyeshuri batatu bafise ubushobozi budasanzwe burahinduka igihe umugwi w’abanyarugomo utanguye kubarondera umwe umwe.</p>
+      <div class="actions">
+        <a href="#filime" class="btn-play">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Reba nonaha
+        </a>
+        <a href="#ibisobanuro" class="btn-info">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          Amakuru
+        </a>
+        <span class="score"><i></i> Perfect</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-ctrl" id="heroDots" role="tablist" aria-label="Ibice vy'urupapuro"></div>
+  <div class="arrows">
+    <button class="arrow" id="prevSlide" aria-label="Ibiri imbere">‹</button>
+    <button class="arrow" id="nextSlide" aria-label="Ibikurikira">›</button>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- WhatsApp -->
+  <div class="wa">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.6.8c-.1.1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.1.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.6 2.5 3.9 3.4 1.9.8 2.3.6 2.7.5.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3z"/>
+    </svg>
+    <p>Kurikira WhatsApp Channel yacu umenye filime nshya zikimara kugera ku rubuga.</p>
+    <a href="#ibindi">Dukurikire</a>
+  </div>
+
+  <!-- ICYIZA HEJURU (top rated) -->
+  <section class="row" id="iciza">
+    <div class="row-head">
+      <h2>Iciza gusumba</h2>
+      <a href="#iciza" class="more">Amanota ahagije →</a>
+    </div>
+    <div class="grid" id="topGrid"></div>
+  </section>
+
+  <!-- FILIME -->
+  <section class="row" id="filime">
+    <div class="row-head">
+      <h2>Filime nshasha</h2>
+      <a href="#filime" class="more">Raba vyose →</a>
+    </div>
+    <div class="grid" id="movieGrid"></div>
+    <p class="empty" id="empty">Nta kintu gihuye n’ivyo washakishije. Gerageza ijambo rindi.</p>
+  </section>
+
+  <!-- SERIES -->
+  <section class="row" id="series">
+    <div class="row-head">
+      <h2>Series zikundwa</h2>
+      <a href="#series" class="more">Raba vyose →</a>
+    </div>
+    <div class="grid" id="seriesGrid"></div>
+  </section>
+
+  <!-- CARTOONS -->
+  <section class="row" id="cartoons">
+    <div class="row-head">
+      <h2>Cartoons &amp; animation</h2>
+      <a href="#cartoons" class="more">Raba vyose →</a>
+    </div>
+    <div class="grid" id="toonGrid"></div>
+  </section>
+
+  <!-- UPLOADS -->
+  <section class="row" id="uploads">
+    <div class="row-head">
+      <h2>Video zawe</h2>
+      <a href="#uploads" class="more">Bika mu browser</a>
+    </div>
+
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Hitamo video">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M12 16.5V4m0 0L7.5 8.5M12 4l4.5 4.5"/>
+        <path d="M4 15v3a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-3"/>
+      </svg>
+      <h3>Kura video ng’aha, canke ukande uhitore</h3>
+      <p>MP4, WebM canke MOV — ushobora gushiramwo nyinshi icarimwe</p>
+    </div>
+    <input type="file" id="file" accept="video/*" multiple hidden>
+
+    <p class="upnote"><b>Iciyumviro:</b> video zibikwa muri iyi browser (IndexedDB). Nta co kijana kuri internet, rero ni wewe gusa ubona izo video, kuri iyi mudasobwa.</p>
+    <p class="upnote warn" id="upStatus" hidden></p>
+
+    <div class="grid" id="upGrid" hidden></div>
+  </section>
+
+  <!-- EXPLAINER -->
+  <section class="row" id="ibisobanuro">
+    <div class="row-head">
+      <h2>TLC Movies ni iki?</h2>
+      <a href="#ibindi" class="more">Ibibazo →</a>
+    </div>
+
+    <div class="explain">
+      <p><strong>TLC Movies ni ububiko bwa filime</strong> — ahantu hamwe ho kuraba filime, series na animation. Buri kintu kiri mu bice bitanu: action, drama, comedy, animation na family. Nta algorithm ihitamwo ku wundi: wewe urafungura, urashakisha canke uhitamwo ubwoko, hanyuma ugatora.</p>
+      <p><strong>Kuri buri karita ubona ibintu bitatu:</strong> izina, umwaka, n’amanota (0–10). Aho ifoto itaraboneka ni ikibanza c’agateganyo — igihe rukino ruzoba rufise ifoto, iyirayo muri ico kibanza nta guhindura ibindi. <em>New</em> bisigura ko vyinjiye uku kwezi; <em>4K</em> bisigura ubwiza buhanitse.</p>
+    </div>
+
+    <div class="steps">
+      <article class="step">
+        <div class="num">01</div>
+        <h3>Rondera ikintu</h3>
+        <p>Andika mu gasanduku k’ugushakisha — kuraba izina, umwaka n’ubwoko ako kanya. Canke ukande ku bwoko bushaka kugabanya urutonde.</p>
+      </article>
+      <article class="step">
+        <div class="num">02</div>
+        <h3>Fungura rukino</h3>
+        <p>Kanda ku karita urabe incamake, abakinnyi n’igihe rukimara, imbere y’uko utangura kuraba.</p>
+      </article>
+      <article class="step">
+        <div class="num">03</div>
+        <h3>Kanda “Reba”</h3>
+        <p>Raba muri browser, kuri telefone canke kuri TV. Ahantu wahagarikiye hibikwa, ntutangure kwongera kuva ahabanza.</p>
+      </article>
+      <article class="step">
+        <div class="num">04</div>
+        <h3>Bika ku rutonde</h3>
+        <p>Shira ikintu ku rutonde rwawe. Ruguma kuri konti yawe ku bikoresho vyose.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="row" id="ibindi">
+    <div class="row-head">
+      <h2>Ibibazo bikunze kubazwa</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Nkeneye konti kugira ndabe?</summary>
+        <p>Oya. Urutonde rwose — ugushakisha, amabara, incamake — ni ku bose. Konti ikenewe gusa kugira urarebe rukino rwose, ubike urutonde, kandi ukomeze aho wahagaze ku kindi gikoresho.</p>
+      </details>
+      <details>
+        <summary>Ni ibikoresho ibihe bishigikiwe?</summary>
+        <p>Icyo cose gifise browser igezweho: Windows, macOS, Linux, Android, iPhone na iPad. Kuri TV, koresha browser canke buto ya cast uhereye kuri telefone. Streaming isanzwe ikeneye ~5 Mbps; 4K ikeneye ~25 Mbps.</p>
+      </details>
+      <details>
+        <summary>Cartoons ni nziza ku bana?</summary>
+        <p>Umurongo wa <em>Cartoons &amp; animation</em> wagenewe umuryango, kandi ivyanditswe <em>Kids</em> vyagenewe abana bato cane. Ibindi bishobora kuvuga ibintu vy’abakuru — raba incamake imbere y’uko muraba hamwe.</p>
+      </details>
+      <details>
+        <summary>Kuki amafoto amwe ari amabara gusa?</summary>
+        <p>Ni ivyatunganijwe bidafise ifoto. Urubuga rwagenewe ko ikintu gisomwa ubwo nyene — izina, umwaka, ubwoko n’amanota — hanyuma ifoto ikazana nyuma nta guhindura uko urupapuro rumeze.</p>
+      </details>
+      <details>
+        <summary>Video zanje ziboneka ku bandi?</summary>
+        <p>Oya. Izo video zibikwa muri browser yawe gusa (IndexedDB). Kugira ziboneke ku bandi, ukeneye server nka Cloudflare R2, Bunny.net canke Vimeo — reba <code>README.md</code>.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="about">
+        <a href="#ahabanza" class="logo"><b>TLC</b> <span>Movies</span></a>
+        <p>Urubuga rwawe rwa filime, series na cartoons — mu Kirundi.</p>
+      </div>
+      <div>
+        <h4>Raba</h4>
+        <ul>
+          <li><a href="#filime">Filime</a></li>
+          <li><a href="#series">Series</a></li>
+          <li><a href="#cartoons">Cartoons</a></li>
+          <li><a href="#uploads">Video zawe</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ibindi</h4>
+        <ul>
+          <li><a href="#ibisobanuro">Abasobanuzi</a></li>
+          <li><a href="#ibindi">Ibibazo</a></li>
+          <li><a href="#ibindi">Amabwiriza</a></li>
+          <li><a href="#ibindi">Twandikire</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Gufasha</h4>
+        <ul>
+          <li><a href="#ibindi">Ufashije</a></li>
+          <li><a href="#ibindi">Ibikoresho</a></li>
+          <li><a href="#ibindi">Amabanga</a></li>
+          <li><a href="#ibindi">Amategeko</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="year">2025</span> TLC Movies. Uburenganzira bwose burafitwe.</span>
+      <span>Yakorewe abakunda filime.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Player modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Funga">✕</button>
+    <video id="player" controls playsinline preload="metadata"></video>
+    <div class="modal-info">
+      <h3 id="modalTitle">—</h3>
+      <p id="modalMeta"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ---------------- Catalogue (hindura ibi n'ukoresha data yawe) ---------------- */
+  const movies = [
+    {t:"Midnight Reel",   y:2025, g:"Action",    r:8.4, tag:"New", g1:"#2b1a3f", g2:"#0b0a14"},
+    {t:"Silent Harbor",   y:2024, g:"Drama",     r:7.9, tag:"",    g1:"#123447", g2:"#080d14"},
+    {t:"Iron Meridian",   y:2025, g:"Action",    r:8.1, tag:"4K",  g1:"#4a1c1c", g2:"#120a0a"},
+    {t:"The Long Ride",   y:2023, g:"Drama",     r:7.5, tag:"",    g1:"#3d2a12", g2:"#100b06"},
+    {t:"Paper Moonlight", y:2025, g:"Comedy",    r:7.8, tag:"New", g1:"#3b2a4d", g2:"#0d0a13"},
+    {t:"Table for Nine",  y:2024, g:"Comedy",    r:7.2, tag:"",    g1:"#134034", g2:"#060f0c"}
+  ];
+
+  const seriesShows = [
+    {t:"Moving",          y:2025, g:"Series",   r:9.1, tag:"New", g1:"#1c2b4a", g2:"#080b12"},
+    {t:"Northern Static", y:2024, g:"Series",   r:8.0, tag:"",    g1:"#2a1a3f", g2:"#0a0812"},
+    {t:"Last Signal",     y:2023, g:"Series",   r:7.6, tag:"",    g1:"#402323", g2:"#0f0707"},
+    {t:"Harbor Lights",   y:2025, g:"Series",   r:8.3, tag:"4K",  g1:"#122f3f", g2:"#060c10"}
+  ];
+
+  const toons = [
+    {t:"Bramble & Fox",  y:2025, g:"Animation", r:8.6, tag:"Kids", g1:"#1f4a2e", g2:"#080f0a"},
+    {t:"Cloud Bakery",   y:2024, g:"Animation", r:8.2, tag:"Kids", g1:"#2b3f66", g2:"#080a12"},
+    {t:"Rocket Rascals", y:2025, g:"Family",    r:7.9, tag:"New",  g1:"#4a3a10", g2:"#120e05"},
+    {t:"Tiny Kingdom",   y:2023, g:"Family",    r:8.0, tag:"",     g1:"#3f2244", g2:"#100813"},
+    {t:"Ocean of Kites", y:2024, g:"Animation", r:8.3, tag:"",     g1:"#123a4a", g2:"#060c10"},
+    {t:"Sunday Picnic",  y:2022, g:"Family",    r:7.4, tag:"",     g1:"#3a2b1a", g2:"#100b07"}
+  ];
+
+  const PLAY = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.42)"/><path d="M10 8.2v7.6l6-3.8-6-3.8z"/></svg>';
+
+  const escHTML = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  function card(m, rank){
+    const initial = m.t.replace(/[^A-Za-z]/g, "").slice(0, 1).toUpperCase();
+    const tag = m.tag ? `<span class="badge${m.tag === "New" ? " new" : ""}">${escHTML(m.tag)}</span>` : "";
+    return `<article class="card" data-s="${escHTML((m.t + " " + m.y + " " + m.g).toLowerCase())}" data-r="${m.r}">
+      <div class="poster" style="--g1:${m.g1};--g2:${m.g2}">
+        ${tag}
+        ${rank ? `<span class="rank">#${rank}</span>` : ""}
+        <span class="score-badge">★ ${m.r.toFixed(1)}</span>
+        <span class="initial" aria-hidden="true">${initial}</span>
+        <span class="play">${PLAY}</span>
+      </div>
+      <h3>${escHTML(m.t)}</h3>
+      <div class="meta">${m.y} · ${escHTML(m.g)}</div>
+    </article>`;
+  }
+
+  const movieGrid  = document.getElementById("movieGrid");
+  const seriesGrid = document.getElementById("seriesGrid");
+  const toonGrid   = document.getElementById("toonGrid");
+  movieGrid.innerHTML  = movies.map(card).join("");
+  seriesGrid.innerHTML = seriesShows.map(card).join("");
+  toonGrid.innerHTML   = toons.map(card).join("");
+
+  /* Iciza hejuru: amanota ahagije, hejuru */
+  const topGrid = document.getElementById("topGrid");
+  const ranked  = [...movies, ...seriesShows, ...toons].sort((a, b) => b.r - a.r).slice(0, 6);
+  topGrid.innerHTML = ranked.map((m, i) => card(m, i + 1)).join("");
+
+  /* ---------------- Search ---------------- */
+  const searchEl = document.getElementById("search");
+  const emptyEl  = document.getElementById("empty");
+  if(searchEl){
+    searchEl.addEventListener("input", () => {
+      const q = searchEl.value.trim().toLowerCase();
+      let hits = 0;
+      movieGrid.querySelectorAll(".card").forEach(c => {
+        const ok = !q || c.dataset.s.includes(q);
+        c.style.display = ok ? "" : "none";
+        if(ok) hits++;
+      });
+      [seriesGrid, toonGrid].forEach(g => g.querySelectorAll(".card").forEach(c => {
+        c.style.display = (!q || c.dataset.s.includes(q)) ? "" : "none";
+      }));
+      emptyEl.style.display = hits ? "none" : "block";
+    });
+  }
+
+  /* ---------------- Hero slider ---------------- */
+  const slides = [
+    {kind:"SERIES", genre:"Action", year:"2025", title:"Moving",
+     desc:"Ubuzima bw’abanyeshuri batatu bafise ubushobozi budasanzwe burahinduka igihe umugwi w’abanyarugomo utanguye kubarondera umwe umwe."},
+    {kind:"FILIME", genre:"Drama", year:"2024", title:"Silent Harbor",
+     desc:"Mu gisagara c’amazi atuje, umuvuganyi aja gutahura ko ukuri kw’umuryango wiwe kwiziritse ku bintu yahisemwo kwibagira."},
+    {kind:"FILIME", genre:"Animation", year:"2025", title:"Bramble & Fox",
+     desc:"Inkende n’imbwebwe bipfa gukorana mu gishaka c’ibitoke kugira ngo basubize ubushyuhe bw’imbere mu mpwemu zikomeye."}
+  ];
+
+  const slideEls = [...document.querySelectorAll(".hero-slide")];
+  const dotsBox  = document.getElementById("heroDots");
+  let current = 0, timer = null;
+
+  dotsBox.innerHTML = slides.map((_, i) =>
+    `<button class="dot${i === 0 ? " on" : ""}" role="tab" aria-label="Igice ${i + 1}" data-i="${i}"></button>`
+  ).join("");
+
+  function showSlide(i){
+    current = (i + slides.length) % slides.length;
+    slideEls.forEach((el, k) => el.classList.toggle("on", k === current));
+    [...dotsBox.children].forEach((d, k) => d.classList.toggle("on", k === current));
+    const s = slides[current];
+    document.getElementById("heroKind").textContent  = s.kind;
+    document.getElementById("heroGenre").textContent = s.genre;
+    document.getElementById("heroYear").textContent  = s.year;
+    document.getElementById("heroTitle").textContent = s.title;
+    document.getElementById("heroDesc").textContent  = s.desc;
+  }
+  function restart(){ clearInterval(timer); timer = setInterval(() => showSlide(current + 1), 7000); }
+
+  dotsBox.addEventListener("click", e => {
+    const d = e.target.closest(".dot");
+    if(!d) return;
+    showSlide(+d.dataset.i);
+    restart();
+  });
+  document.getElementById("nextSlide").addEventListener("click", () => { showSlide(current + 1); restart(); });
+  document.getElementById("prevSlide").addEventListener("click", () => { showSlide(current - 1); restart(); });
+  restart();
+
+  /* ---------------- Local video uploads (IndexedDB) ---------------- */
+  const upGrid   = document.getElementById("upGrid");
+  const dropEl   = document.getElementById("drop");
+  const fileIn   = document.getElementById("file");
+  const upStatus = document.getElementById("upStatus");
+  const modalEl  = document.getElementById("modal");
+  const playerEl = document.getElementById("player");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalMeta  = document.getElementById("modalMeta");
+
+  const DB_NAME = "tlc-movies-videos", STORE = "videos";
+  let dbPromise = null, dbBroken = false, memStore = [], currentUrl = null;
+
+  const fmtSize = b => b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+  function fmtDur(s){
+    s = Math.round(Number(s) || 0);
+    if(!s) return "—";
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+  function say(msg){
+    upStatus.textContent = msg || "";
+    upStatus.hidden = !msg;
+  }
+  function openDB(){
+    if(!dbPromise){
+      dbPromise = new Promise((res, rej) => {
+        if(!("indexedDB" in window)) return rej(new Error("no-idb"));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE, {keyPath:"id"});
+        req.onsuccess = () => res(req.result);
+        req.onerror   = () => rej(req.error);
+      });
+    }
+    return dbPromise;
+  }
+  async function readAll(){
+    if(dbBroken) return memStore.slice().sort((a,b) => b.added - a.added);
+    try{
+      const d = await openDB();
+      const rows = await new Promise((res, rej) => {
+        const rq = d.transaction(STORE, "readonly").objectStore(STORE).getAll();
+        rq.onsuccess = () => res(rq.result);
+        rq.onerror   = () => rej(rq.error);
+      });
+      return rows.sort((a,b) => b.added - a.added);
+    }catch(e){ dbBroken = true; return memStore.slice(); }
+  }
+  async function writeRec(rec){
+    try{
+      if(dbBroken) throw new Error("mem");
+      const d = await openDB();
+      await new Promise((res, rej) => {
+        const tx = d.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).put(rec);
+        tx.oncomplete = () => res();
+        tx.onerror    = () => rej(tx.error);
+      });
+    }catch(e){
+      dbBroken = true;
+      if(!memStore.some(r => r.id === rec.id)) memStore.push(rec);
+      say("Ububiko bwa browser bwarabitswe canke bwaruzuye — video irakina ubu, ariko izozimangana nyuma yo gufungura urupapuro.");
+    }
+  }
+  async function dropRec(id){
+    if(!dbBroken){
+      try{
+        const d = await openDB();
+        await new Promise((res, rej) => {
+          const tx = d.transaction(STORE, "readwrite");
+          tx.objectStore(STORE).delete(id);
+          tx.oncomplete = () => res();
+          tx.onerror    = () => rej(tx.error);
+        });
+      }catch(e){}
+    }
+    memStore = memStore.filter(r => r.id !== id);
+  }
+
+  function makeThumb(file){
+    return new Promise(resolve => {
+      const url = URL.createObjectURL(file);
+      const v = document.createElement("video");
+      let settled = false;
+      const finish = (thumb, dur) => {
+        if(settled) return;
+        settled = true;
+        URL.revokeObjectURL(url);
+        resolve({thumb, dur: Number.isFinite(dur) ? dur : 0});
+      };
+      v.preload = "metadata"; v.muted = true; v.playsInline = true;
+      v.onloadedmetadata = () => {
+        try{ v.currentTime = Math.min(1, (v.duration || 2) * 0.22); }catch(e){ finish(null, v.duration); }
+      };
+      v.onseeked = () => {
+        try{
+          const W = 400, H = 600, c = document.createElement("canvas");
+          c.width = W; c.height = H;
+          if(!v.videoWidth || !v.videoHeight) return finish(null, v.duration);
+          const k = Math.max(W / v.videoWidth, H / v.videoHeight);
+          const dw = v.videoWidth * k, dh = v.videoHeight * k;
+          c.getContext("2d").drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
+          finish(c.toDataURL("image/jpeg", .72), v.duration);
+        }catch(e){ finish(null, v.duration); }
+      };
+      v.onerror = () => finish(null, 0);
+      v.src = url;
+      setTimeout(() => finish(null, v.duration), 7000);
+    });
+  }
+
+  function upCardHTML(r){
+    const bg = r.thumb ? `background-image:url('${r.thumb}');background-size:cover;background-position:center;` : "";
+    return `<article class="card upcard" data-id="${escHTML(r.id)}">
+      <div class="poster" style="--g1:#252b3a;--g2:#0a0c12;${bg}">
+        <span class="score-badge">${fmtDur(r.dur)}</span>
+        <span class="play">${PLAY}</span>
+        <button class="del" data-del="${escHTML(r.id)}" aria-label="Kuraho">✕</button>
+      </div>
+      <h3 title="${escHTML(r.name)}">${escHTML(r.name)}</h3>
+      <div class="meta">${fmtSize(r.size)} · ${escHTML((r.type || "video").split("/")[1])}</div>
+    </article>`;
+  }
+  async function renderUploads(){
+    const recs = await readAll();
+    upGrid.innerHTML = recs.map(upCardHTML).join("");
+    upGrid.hidden = recs.length === 0;
+  }
+  async function addFiles(files){
+    const list = Array.from(files || []).filter(f =>
+      (f.type && f.type.startsWith("video/")) || /\.(mp4|m4v|webm|mov|ogv|ogm)$/i.test(f.name));
+    if(!list.length){ say("Izo dosiye si video. Koresha MP4, WebM canke MOV."); return; }
+    for(let i = 0; i < list.length; i++){
+      const f = list[i];
+      say(`Turashira ${i + 1}/${list.length}: ${f.name}…`);
+      const {thumb, dur} = await makeThumb(f);
+      await writeRec({
+        id: "v-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+        name: f.name, size: f.size, type: f.type || "video/mp4",
+        added: Date.now(), dur: Math.round(dur), thumb, blob: f
+      });
+      await renderUploads();
+    }
+    say("");
+  }
+  function closePlayer(){
+    modalEl.classList.remove("open");
+    modalEl.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    try{ playerEl.pause(); }catch(e){}
+    playerEl.removeAttribute("src");
+    try{ playerEl.load(); }catch(e){}
+    if(currentUrl){ URL.revokeObjectURL(currentUrl); currentUrl = null; }
+  }
+  async function playUpload(id){
+    const rec = (await readAll()).find(r => String(r.id) === String(id));
+    if(!rec) return;
+    closePlayer();
+    currentUrl = URL.createObjectURL(rec.blob);
+    playerEl.src = currentUrl;
+    modalTitle.textContent = rec.name;
+    modalMeta.textContent = `${fmtDur(rec.dur)} · ${fmtSize(rec.size)} · ibitswe muri iyi browser`;
+    modalEl.classList.add("open");
+    modalEl.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    try{ await playerEl.play(); }catch(e){}
+  }
+
+  dropEl.addEventListener("click", () => fileIn.click());
+  dropEl.addEventListener("keydown", e => {
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); fileIn.click(); }
+  });
+  fileIn.addEventListener("change", async () => { await addFiles(fileIn.files); fileIn.value = ""; });
+  ["dragenter","dragover"].forEach(ev => dropEl.addEventListener(ev, e => {
+    e.preventDefault(); dropEl.classList.add("over");
+  }));
+  ["dragleave","dragend"].forEach(ev => dropEl.addEventListener(ev, e => {
+    e.preventDefault(); dropEl.classList.remove("over");
+  }));
+  dropEl.addEventListener("drop", async e => {
+    e.preventDefault();
+    dropEl.classList.remove("over");
+    if(e.dataTransfer && e.dataTransfer.files) await addFiles(e.dataTransfer.files);
+  });
+
+  upGrid.addEventListener("click", async e => {
+    const rm = e.target.closest("[data-del]");
+    if(rm){
+      e.stopPropagation();
+      if(confirm("Kura iyi video muri iyi browser?")){
+        await dropRec(rm.dataset.del);
+        await renderUploads();
+      }
+      return;
+    }
+    const c = e.target.closest(".upcard");
+    if(c) playUpload(c.dataset.id);
+  });
+
+  document.getElementById("modalClose").addEventListener("click", closePlayer);
+  modalEl.addEventListener("click", e => { if(e.target === modalEl) closePlayer(); });
+  document.addEventListener("keydown", e => {
+    if(e.key === "Escape" && modalEl.classList.contains("open")) closePlayer();
+  });
+
+  renderUploads();
+
+  /* ---------------- Mobile nav ---------------- */
+  const burger   = document.getElementById("burger");
+  const navlinks = document.getElementById("navlinks");
+  burger.addEventListener("click", () => {
+    const open = navlinks.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open);
+  });
+  navlinks.addEventListener("click", e => {
+    if(e.target.tagName === "A") navlinks.classList.remove("open");
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
