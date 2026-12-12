@@ -209,6 +209,24 @@
   .faq details[open] summary::after{content:"\2013"}
   .faq p{margin:0 0 16px;color:var(--muted);font-size:.87rem;max-width:72ch}
 
+  /* ================= Admin gate ================= */
+  .gate{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:34px 24px;text-align:center;max-width:520px;margin:0 auto;
+  }
+  .gate svg{width:30px;height:30px;color:var(--red-2);margin:0 auto 12px}
+  .gate h3{margin:0 0 6px;font-size:1rem}
+  .gate p{margin:0 0 18px;color:var(--muted);font-size:.85rem}
+  .gate-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .gate-form input{
+    flex:1 1 200px;max-width:280px;background:var(--panel-2);border:1px solid var(--line);
+    border-radius:8px;padding:11px 14px;color:var(--text);font-size:.9rem;
+    font-family:inherit;outline:none;transition:border-color .2s;
+  }
+  .gate-form input:focus{border-color:rgba(224,36,47,.55)}
+  #gateMsg{margin-top:14px}
+  #lockBtn{cursor:pointer;font-family:inherit}
+
   /* ================= Upload ================= */
   .drop{
     border:1.5px dashed rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.02);
@@ -405,9 +423,25 @@
   <section class="row" id="uploads">
     <div class="row-head">
       <h2>Video zawe</h2>
-      <a href="#uploads" class="more">Bika mu browser</a>
+      <a href="#uploads" class="more">Igice c'umuyobozi</a>
     </div>
 
+    <!-- Ikibanza c'ijambo ry'ibanga -->
+    <div class="gate" id="adminGate">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <rect x="4" y="10.5" width="16" height="10" rx="2.2"/>
+        <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+      </svg>
+      <h3>Igice c'umuyobozi</h3>
+      <p>Shira ijambo ry'ibanga kugira ushiremwo canke ukureho video.</p>
+      <form class="gate-form" id="gateForm">
+        <input type="password" id="gatePass" placeholder="Ijambo ry'ibanga" autocomplete="current-password" aria-label="Ijambo ry'ibanga">
+        <button type="submit" class="btn-play">Fungura</button>
+      </form>
+      <p class="upnote warn" id="gateMsg" hidden></p>
+    </div>
+
+    <div id="adminArea" hidden>
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Hitamo video">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
         <path d="M12 16.5V4m0 0L7.5 8.5M12 4l4.5 4.5"/>
@@ -422,6 +456,9 @@
     <p class="upnote warn" id="upStatus" hidden></p>
 
     <div class="grid" id="upGrid" hidden></div>
+
+    <p style="margin:18px 0 0"><button class="btn-info" id="lockBtn">Funga igice c'umuyobozi</button></p>
+    </div>
   </section>
 
   <!-- EXPLAINER -->
@@ -869,6 +906,48 @@
   });
 
   renderUploads();
+
+  /* ---------------- Admin gate ---------------- */
+  /* HINDURA IRI JAMBO RY'IBANGA ng'aha: */
+  const ADMIN_PASSWORD = "telecentre2026";
+
+  const gateBox   = document.getElementById("adminGate");
+  const adminArea = document.getElementById("adminArea");
+  const gateForm  = document.getElementById("gateForm");
+  const gatePass  = document.getElementById("gatePass");
+  const gateMsg   = document.getElementById("gateMsg");
+
+  const ss = {
+    get(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } },
+    set(k){ try{ sessionStorage.setItem(k, "1"); }catch(e){} },
+    del(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
+  };
+
+  function setAdmin(on){
+    gateBox.hidden   = on;
+    adminArea.hidden = !on;
+    if(on) renderUploads();
+  }
+  if(ss.get("tlc-admin")) setAdmin(true);
+
+  gateForm.addEventListener("submit", e => {
+    e.preventDefault();
+    if(gatePass.value === ADMIN_PASSWORD){
+      ss.set("tlc-admin");
+      gatePass.value = "";
+      gateMsg.hidden = true;
+      setAdmin(true);
+    }else{
+      gateMsg.textContent = "Ijambo ry'ibanga ntirihuye. Gerageza kandi.";
+      gateMsg.hidden = false;
+    }
+  });
+
+  document.getElementById("lockBtn").addEventListener("click", () => {
+    ss.del("tlc-admin");
+    setAdmin(false);
+    document.getElementById("uploads").scrollIntoView({behavior:"smooth"});
+  });
 
   /* ---------------- Mobile nav ---------------- */
   const burger   = document.getElementById("burger");
